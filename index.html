@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            overflow-x: hidden;
+            color: #d1d5db;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+        }
+
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-950 text-gray-300">
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Scrollable Content Sections -->
+    <div class="relative z-10">
+        <!-- Hero Section -->
+        <div class="content-section" id="hero">
+            <div class="text-center p-8 md:p-12 rounded-2xl bg-gray-800/50 backdrop-blur-sm mx-4 max-w-xl shadow-lg">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-4">Hi, I'm  Sarah a Data Scientist.</h1>
+                <p class="text-lg md:text-xl text-gray-400">Welcome to my interactive portfolio. Scroll down to take a journey through my work.</p>
+            </div>
+        </div>
+
+        <!-- About Me Section -->
+        <div class="content-section" id="about">
+            <div class="p-8 md:p-12 rounded-2xl bg-gray-800/50 backdrop-blur-sm mx-4 max-w-2xl shadow-lg">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">About Me</h2>
+                <p class="text-base md:text-lg text-gray-400 leading-relaxed">
+                    I'm a data  science enthusiast and creative developer from Mumbai,with a strong focus on turning data into clearer insights and create beautiful web applications. My journey in tech started with a fascination for how code can bring ideas to life. I thrive on solving complex problems and am always eager to learn new technologies.
+                </p>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="content-section" id="skills">
+            <div class="p-8 md:p-12 rounded-2xl bg-gray-800/50 backdrop-blur-sm mx-4 max-w-2xl shadow-lg">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">My Skills</h2>
+                <ul class="flex flex-wrap justify-center gap-4 text-center">
+                    <li class="px-4 py-2 bg-indigo-600 rounded-full text-white font-bold text-sm">Python</li>
+                    <li class="px-4 py-2 bg-blue-600 rounded-full text-white font-bold text-sm">MYSQL</li>
+                    <li class="px-4 py-2 bg-yellow-500 rounded-full text-white font-bold text-sm">HTML5</li>
+                    <li class="px-4 py-2 bg-purple-600 rounded-full text-white font-bold text-sm">CSS3</li>
+                    <li class="px-4 py-2 bg-green-600 rounded-full text-white font-bold text-sm">JavaScript</li>
+                    <li class="px-4 py-2 bg-red-600 rounded-full text-white font-bold text-sm">PowerBI</li>
+                    <li class="px-4 py-2 bg-cyan-500 rounded-full text-white font-bold text-sm">Machine Learning</li>
+                    
+                </ul>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="content-section" id="projects">
+            <div class="p-8 md:p-12 rounded-2xl bg-gray-800/50 backdrop-blur-sm mx-4 max-w-2xl shadow-lg">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Projects</h2>
+                <p class="text-base md:text-lg text-gray-400">
+                    My projects are a testament to my skills in data science. Each project is a new opportunity to learn and grow, pushing the boundaries of what I can build.
+                </p>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="content-section" id="contact">
+            <div class="p-8 md:p-12 rounded-2xl bg-gray-800/50 backdrop-blur-sm mx-4 max-w-2xl shadow-lg">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Contact Me</h2>
+                <p class="text-base md:text-lg text-gray-400">
+                    Ready to start a project? I'd love to hear from you. Feel free to reach out via email.
+                </p>
+                <div class="mt-6 flex justify-center">
+                    <a href="mailto:sarahmmalik2000@gmail.com" class="px-6 py-3 bg-white text-gray-900 rounded-full font-bold hover:bg-gray-300 transition-colors" onclick="showEmail(Event)">Say Hi</a>
+                    
+                </div>
+                </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Three.js -->
+    <script>
+        console.log("Script is running.");
+        window.onload = function() {
+            console.log("Window loaded, starting Three.js setup.");
+            const canvas = document.getElementById('bg-canvas');
+            if (!canvas) {
+                console.error("Canvas element not found. Check the ID 'bg-canvas'.");
+                return; // Stop the script if canvas isn't found
+            }
+            console.log("Canvas element found successfully.");
+            
+            // --- Basic Three.js Setup ---
+            const sizes = {
+                width: window.innerWidth,
+                height: window.innerHeight,
+            };
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, sizes.width / sizes.height, 0.1, 100);
+            camera.position.z = 5;
+            scene.add(camera);
+
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true
+            });
+            renderer.setSize(sizes.width, sizes.height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // ** VISUAL TEST OBJECT **
+            const testGeometry = new THREE.BoxGeometry(1, 1, 1);
+            const testMaterial = new THREE.MeshBasicMaterial({ color: 0x4B5563 });
+            const testCube = new THREE.Mesh(testGeometry, testMaterial);
+            scene.add(testCube);
+            renderer.render(scene, camera); // Render once to show the box
+
+            console.log("Static test object rendered. If you see a gray box, the core setup is working.");
+
+            // --- 3D Objects Setup ---
+            const geometry1 = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
+            const material1 = new THREE.MeshNormalMaterial({ wireframe: true });
+            const object1 = new THREE.Mesh(geometry1, material1);
+            object1.position.set(0, 0, 0);
+            scene.add(object1);
+
+            const geometry2 = new THREE.IcosahedronGeometry(1.5, 0);
+            const material2 = new THREE.MeshBasicMaterial({ color: 0x4B5563, wireframe: true, transparent: true, opacity: 0.5 });
+            const object2 = new THREE.Mesh(geometry2, material2);
+            object2.position.set(5, 0, 0);
+            scene.add(object2);
+
+            const geometry3 = new THREE.DodecahedronGeometry(1);
+            const material3 = new THREE.MeshBasicMaterial({ color: 0x6EE7B7, wireframe: true });
+            const object3 = new THREE.Mesh(geometry3, material3);
+            object3.position.set(-5, 0, 0);
+            scene.add(object3);
+
+            const geometry4 = new THREE.TorusGeometry(2, 0.5, 16, 100);
+            const material4 = new THREE.MeshNormalMaterial();
+            const object4 = new THREE.Mesh(geometry4, material4);
+            object4.position.set(0, -5, -5);
+            scene.add(object4);
+
+            // --- Scroll Animation Logic ---
+            let scrollY = window.scrollY;
+
+            window.addEventListener('scroll', () => {
+                scrollY = window.scrollY;
+            });
+
+            const sections = [
+                { y: 0, x: 0, z: 0 }, // Hero Section
+                { y: 20, x: 10, z: -15 }, // About Me
+                { y: 40, x: -10, z: -30 }, // Skills
+                { y: 60, x: 10, z: -45 }, // Projects
+                { y: 80, x: -10, z: -60 } // Contact
+            ];
+
+            // --- Animation Loop ---
+            const animate = () => {
+                const totalScrollHeight = document.body.scrollHeight - window.innerHeight;
+                const scrollProgress = scrollY / totalScrollHeight;
+
+                // Move camera based on scroll
+                const sectionsCount = sections.length;
+                const sectionIndex = Math.floor(scrollProgress * sectionsCount);
+                const sectionProgress = (scrollProgress * sectionsCount) - sectionIndex;
+
+                const startPos = sections[sectionIndex] || sections[0];
+                const endPos = sections[Math.min(sectionIndex + 1, sectionsCount - 1)] || sections[sectionsCount - 1];
+
+                camera.position.y = THREE.MathUtils.lerp(startPos.y, endPos.y, sectionProgress);
+                camera.position.x = THREE.MathUtils.lerp(startPos.x, endPos.x, sectionProgress);
+                camera.position.z = THREE.MathUtils.lerp(startPos.z, endPos.z, sectionProgress);
+
+                // Rotate objects
+                object1.rotation.x += 0.005;
+                object1.rotation.y += 0.005;
+
+                object2.rotation.x -= 0.003;
+                object2.rotation.z += 0.003;
+
+                object3.rotation.y -= 0.005;
+                object3.rotation.z += 0.005;
+                
+                object4.rotation.x += 0.002;
+                object4.rotation.y += 0.002;
+
+                renderer.render(scene, camera);
+                window.requestAnimationFrame(animate);
+            };
+
+            animate();
+            console.log("Animation loop started.");
+
+            // --- Window Resizing ---
+            window.addEventListener('resize', () => {
+                sizes.width = window.innerWidth;
+                sizes.height = window.innerHeight;
+                camera.aspect = sizes.width / sizes.height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(sizes.width, sizes.height);
+            });
+        };
+    </script>
+</body>
+</html>
